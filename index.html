@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>තෙම්පරාදුව | Themparaduwa - Premium Sri Lankan Homemade Food</title>
+<meta name="description" content="තෙම්පරාදුව - Authentic Sri Lankan homemade food. Order rice, kottu, biriyani, and traditional side dishes.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+    --red: #C62828; --red-light: #E53935; --red-dark: #8E0000;
+    --gold: #FFD700; --gold-light: #FFE55C; --gold-dark: #B8860B;
+    --black: #0A0A0A; --black-light: #121212; --black-lighter: #1E1E1E; --card: #161616;
+    --white: #FFFFFF; --gray: #8B8B8B; --gray-light: #A0A0A0;
+    --glass: rgba(255,255,255,0.04); --glass-border: rgba(255,215,0,0.12);
+    --shadow: 0 20px 60px rgba(0,0,0,0.5); --gold-glow: 0 0 40px rgba(255,215,0,0.15);
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif; background: var(--black); color: var(--white); overflow-x: hidden; line-height: 1.6; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+/* Loading */
+.loading-screen { position: fixed; inset: 0; background: var(--black); z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.8s ease, visibility 0.8s ease; }
+.loading-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.loading-logo { font-size: 3.5rem; font-weight: 900; color: var(--gold); text-shadow: 0 0 30px rgba(255,215,0,0.3); animation: pulse 2s ease-in-out infinite; margin-bottom: 20px; }
+.loading-bar { width: 250px; height: 3px; background: var(--black-lighter); border-radius: 3px; overflow: hidden; }
+.loading-bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-dark)); animation: loadProgress 2.5s ease-in-out forwards; }
+@keyframes loadProgress { 0% { width: 0%; } 100% { width: 100%; } }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+
+/* Offer Banner */
+.offer-banner { background: linear-gradient(90deg, var(--red-dark), var(--red), var(--red-dark)); color: var(--white); text-align: center; padding: 0.8rem; font-weight: 600; font-size: 0.9rem; position: relative; overflow: hidden; letter-spacing: 0.5px; }
+.offer-banner::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent); animation: shimmer 3s infinite; }
+@keyframes shimmer { 0% { left: -100%; } 100% { left: 100%; } }
+
+/* Navbar */
+.navbar { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; transition: var(--transition); background: transparent; }
+.navbar.scrolled { background: rgba(10,10,10,0.95); backdrop-filter: blur(20px); box-shadow: 0 4px 30px rgba(0,0,0,0.5); }
+.nav-container { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; }
+.nav-logo { font-size: 1.6rem; font-weight: 900; color: var(--gold); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+.nav-links a { color: var(--white); text-decoration: none; font-weight: 500; font-size: 0.9rem; position: relative; transition: var(--transition); padding: 0.5rem 0; }
+.nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: var(--gold); transition: var(--transition); }
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+.nav-actions { display: flex; align-items: center; gap: 1rem; }
+.nav-icon-btn { position: relative; background: var(--glass); border: 1px solid var(--glass-border); color: var(--gold); width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1rem; transition: var(--transition); backdrop-filter: blur(10px); }
+.nav-icon-btn:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
+.admin-btn { background: linear-gradient(135deg, var(--red), var(--red-dark)); color: var(--white); border: none; padding: 0.6rem 1.2rem; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: var(--transition); display: flex; align-items: center; gap: 0.5rem; }
+.admin-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(198,40,40,0.4); }
+.mobile-menu-btn { display: none; background: none; border: none; color: var(--gold); font-size: 1.5rem; cursor: pointer; }
+
+/* Hero */
+.hero { min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; z-index: -2; background: linear-gradient(135deg, rgba(10,10,10,0.88) 0%, rgba(198,40,40,0.15) 40%, rgba(10,10,10,0.95) 100%), url('https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=1920&q=80') center/cover; }
+.hero-particles { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.particle { position: absolute; width: 3px; height: 3px; background: var(--gold); border-radius: 50%; opacity: 0.15; animation: floatUp 25s infinite linear; }
+@keyframes floatUp { 0% { transform: translateY(100vh) translateX(0); opacity: 0; } 10% { opacity: 0.25; } 90% { opacity: 0.25; } 100% { transform: translateY(-100vh) translateX(50px); opacity: 0; } }
+.hero-content { text-align: center; z-index: 1; padding: 2rem; max-width: 900px; }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(10px); color: var(--gold); padding: 0.6rem 1.5rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600; margin-bottom: 2rem; letter-spacing: 2px; text-transform: uppercase; animation: fadeInUp 1s ease-out 0.2s both; }
+.hero-title { font-size: clamp(3.5rem, 10vw, 7rem); font-weight: 900; color: var(--gold); text-shadow: 0 0 60px rgba(255,215,0,0.2); margin-bottom: 0.5rem; line-height: 1; animation: fadeInUp 1s ease-out 0.4s both; letter-spacing: 2px; }
+.hero-subtitle { font-size: clamp(1.3rem, 3vw, 2rem); color: var(--white); font-weight: 300; margin-bottom: 1.5rem; opacity: 0.9; letter-spacing: 4px; text-transform: uppercase; animation: fadeInUp 1s ease-out 0.6s both; }
+.hero-slogan { font-size: 1.1rem; color: var(--gray-light); font-weight: 400; margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.8; animation: fadeInUp 1s ease-out 0.8s both; }
+.hero-slogan .si { color: var(--gold-light); font-weight: 500; }
+.hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeInUp 1s ease-out 1s both; }
+.btn-glow { background: linear-gradient(135deg, var(--red), var(--red-dark)); color: var(--white); padding: 1rem 2.5rem; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 1rem; transition: var(--transition); display: inline-flex; align-items: center; gap: 0.6rem; border: none; cursor: pointer; position: relative; overflow: hidden; letter-spacing: 0.5px; }
+.btn-glow::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: 0.5s; }
+.btn-glow:hover::before { left: 100%; }
+.btn-glow:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(198,40,40,0.5); }
+.btn-outline-gold { background: transparent; color: var(--gold); padding: 1rem 2.5rem; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 1rem; transition: var(--transition); display: inline-flex; align-items: center; gap: 0.6rem; border: 2px solid var(--gold); cursor: pointer; }
+.btn-outline-gold:hover { background: var(--gold); color: var(--black); transform: translateY(-3px); box-shadow: var(--gold-glow); }
+.hero-stats { display: flex; justify-content: center; gap: 4rem; margin-top: 4rem; flex-wrap: wrap; animation: fadeInUp 1s ease-out 1.2s both; }
+.stat-item { text-align: center; position: relative; }
+.stat-item::after { content: ''; position: absolute; right: -2rem; top: 50%; transform: translateY(-50%); width: 1px; height: 40px; background: var(--glass-border); }
+.stat-item:last-child::after { display: none; }
+.stat-number { font-size: 2.5rem; font-weight: 900; color: var(--gold); line-height: 1; }
+.stat-label { font-size: 0.85rem; color: var(--gray); font-weight: 500; margin-top: 0.3rem; letter-spacing: 1px; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Sections */
+section { padding: 6rem 2rem; position: relative; }
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-label { display: inline-block; color: var(--red-light); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 4px; margin-bottom: 1rem; background: rgba(198,40,40,0.1); padding: 0.4rem 1rem; border-radius: 50px; }
+.section-title { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; color: var(--gold); margin-bottom: 1rem; line-height: 1.2; }
+.section-desc { color: var(--gray); max-width: 600px; margin: 0 auto; font-size: 1.05rem; line-height: 1.7; }
+
+/* Search & Filter */
+.search-filter-bar { max-width: 900px; margin: 0 auto 3rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; justify-content: center; }
+.search-box { flex: 1; min-width: 280px; position: relative; }
+.search-box input { width: 100%; padding: 1rem 1rem 1rem 3rem; border: 1px solid var(--glass-border); border-radius: 16px; background: var(--glass); color: var(--white); font-size: 1rem; transition: var(--transition); font-family: inherit; backdrop-filter: blur(10px); }
+.search-box input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 25px rgba(255,215,0,0.1); }
+.search-box input::placeholder { color: var(--gray); }
+.search-box i { position: absolute; left: 1.2rem; top: 50%; transform: translateY(-50%); color: var(--gray); font-size: 1rem; }
+.category-filters { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; }
+.filter-btn { padding: 0.7rem 1.3rem; border: 1px solid var(--glass-border); background: var(--glass); color: var(--gray); border-radius: 12px; cursor: pointer; font-weight: 500; font-size: 0.85rem; transition: var(--transition); font-family: inherit; backdrop-filter: blur(10px); }
+.filter-btn:hover { border-color: var(--gold); color: var(--gold); }
+.filter-btn.active { background: linear-gradient(135deg, var(--red), var(--red-dark)); color: var(--white); border-color: var(--red); box-shadow: 0 4px 15px rgba(198,40,40,0.3); }
+
+/* Food Cards - NO PRICES */
+.food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem; max-width: 1400px; margin: 0 auto; }
+.food-card { background: var(--card); border-radius: 24px; overflow: hidden; transition: var(--transition); border: 1px solid rgba(255,255,255,0.05); position: relative; backdrop-filter: blur(10px); }
+.food-card:hover { transform: translateY(-12px); border-color: var(--glass-border); box-shadow: 0 25px 60px rgba(0,0,0,0.6), var(--gold-glow); }
+.food-card-image { position: relative; height: 240px; overflow: hidden; }
+.food-card-image img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+.food-card:hover .food-card-image img { transform: scale(1.1); }
+.food-card-image::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 50%; background: linear-gradient(to top, var(--card), transparent); }
+.food-badges { position: absolute; top: 16px; left: 16px; display: flex; gap: 0.5rem; z-index: 2; }
+.food-badge { padding: 0.35rem 0.9rem; border-radius: 50px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.food-badge.featured { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--black); }
+.food-badge.out-of-stock { background: var(--gray); color: var(--white); }
+.food-badge.new { background: var(--red); color: var(--white); }
+.food-card-content { padding: 1.8rem; position: relative; }
+.food-card-category { color: var(--red-light); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.6rem; }
+.food-card-title { font-size: 1.35rem; font-weight: 700; color: var(--white); margin-bottom: 0.6rem; line-height: 1.3; }
+.food-card-desc { color: var(--gray); font-size: 0.9rem; margin-bottom: 1.5rem; line-height: 1.6; }
+.food-card-actions { display: flex; gap: 0.8rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.05); }
+.order-btn { flex: 1; padding: 0.9rem; background: linear-gradient(135deg, var(--red), var(--red-dark)); color: var(--white); border: none; border-radius: 12px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-family: inherit; }
+.order-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(198,40,40,0.4); }
+.order-btn:disabled { background: var(--gray); cursor: not-allowed; transform: none; box-shadow: none; }
+.whatsapp-btn { padding: 0.9rem; background: #25D366; color: var(--white); border: none; border-radius: 12px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-family: inherit; }
+.whatsapp-btn:hover { background: #128C7E; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(37,211,102,0.3); }
+.inquiry-btn { flex: 1; padding: 0.9rem; background: var(--glass); color: var(--gold); border: 1px solid var(--glass-border); border-radius: 12px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-family: inherit; backdrop-filter: blur(10px); }
+.inquiry-btn:hover { background: var(--gold); color: var(--black); border-color: var(--gold); transform: translateY(-2px); }
+
+/* Featured Slider */
+.featured-section { background: var(--black-light); overflow: hidden; }
+.featured-slider { display: flex; gap: 2rem; overflow-x: auto; padding: 1rem 0; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.featured-slider::-webkit-scrollbar { display: none; }
+.featured-card { min-width: 380px; background: var(--card); border-radius: 24px; overflow: hidden; border: 1px solid var(--glass-border); scroll-snap-align: start; transition: var(--transition); position: relative; }
+.featured-card:hover { transform: translateY(-5px); box-shadow: var(--gold-glow); }
+.featured-card-image { height: 220px; position: relative; }
+.featured-card-image img { width: 100%; height: 100%; object-fit: cover; }
+.featured-card-badge { position: absolute; top: 16px; right: 16px; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--black); padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.75rem; font-weight: 700; }
+.featured-card-content { padding: 1.5rem; }
+.featured-card-title { font-size: 1.2rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+.featured-card-desc { color: var(--gray); font-size: 0.9rem; margin-bottom: 1rem; }
+.featured-card-btn { width: 100%; padding: 0.8rem; background: linear-gradient(135deg, var(--red), var(--red-dark)); color: var(--white); border: none; border-radius: 12px; font-weight: 700; cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-family: inherit; }
+.featured-card-btn:hover { box-shadow: 0 5px 20px rgba(198,40,40,0.4); transform: translateY(-2px); }
+
+/* About */
+.about-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.about-image { position: relative; border-radius: 24px; overflow: hidden; }
+.about-image img { width: 100%; border-radius: 24px; transition: var(--transition); }
+.about-image:hover img { transform: scale(1.02); }
+.about-image::before { content: ''; position: absolute; top: -15px; left: -15px; width: 100%; height: 100%; border: 2px solid var(--gold); border-radius: 24px; z-index: -1; opacity: 0.5; }
+.about-content h2 { font-size: 2.8rem; color: var(--gold); margin-bottom: 1.5rem; line-height: 1.2; }
+.about-content p { color: var(--gray-light); margin-bottom: 1.2rem; font-size: 1.05rem; line-height: 1.8; }
+.about-content .highlight { color: var(--gold); font-weight: 600; }
+.about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 2.5rem; }
+.about-feature { display: flex; align-items: center; gap: 1rem; padding: 0.8rem; background: var(--glass); border-radius: 12px; border: 1px solid var(--glass-border); }
+.about-feature i { color: var(--gold); font-size: 1.1rem; width: 24px; }
+.about-feature span { color: var(--white); font-weight: 500; font-size: 0.95rem; }
+
+/* Why Us */
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+.feature-card { background: var(--card); padding: 2.5rem 2rem; border-radius: 24px; text-align: center; transition: var(--transition); border: 1px solid rgba(255,255,255,0.05); position: relative; overflow: hidden; }
+.feature-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold-dark)); transform: scaleX(0); transition: var(--transition); }
+.feature-card:hover::before { transform: scaleX(1); }
+.feature-card:hover { transform: translateY(-8px); border-color: var(--glass-border); box-shadow: var(--gold-glow); }
+.feature-icon { width: 70px; height: 70px; background: var(--glass); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.8rem; color: var(--gold); border: 1px solid var(--glass-border); transition: var(--transition); }
+.feature-card:hover .feature-icon { background: var(--gold); color: var(--black); border-color: var(--gold); }
+.feature-card h3 { font-size: 1.2rem; color: var(--white); margin-bottom: 0.8rem; font-weight: 700; }
+.feature-card p { color: var(--gray); font-size: 0.9rem; line-height: 1.6; }
+
+/* Reviews */
+.reviews-section { background: var(--black-light); }
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+.review-card { background: var(--card); padding: 2.5rem; border-radius: 24px; border: 1px solid rgba(255,255,255,0.05); transition: var(--transition); position: relative; }
+.review-card:hover { border-color: var(--glass-border); box-shadow: var(--gold-glow); }
+.review-card::before { content: '"'; position: absolute; top: 20px; right: 30px; font-size: 5rem; color: var(--gold); opacity: 0.1; font-family: Georgia, serif; line-height: 1; }
+.review-stars { color: var(--gold); margin-bottom: 1.2rem; font-size: 0.9rem; letter-spacing: 2px; }
+.review-text { color: var(--gray-light); font-style: italic; margin-bottom: 2rem; line-height: 1.8; font-size: 1rem; }
+.reviewer { display: flex; align-items: center; gap: 1rem; }
+.reviewer-avatar { width: 50px; height: 50px; border-radius: 14px; background: linear-gradient(135deg, var(--red), var(--red-dark)); display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--white); font-size: 1.1rem; }
+.reviewer-info h4 { color: var(--white); font-size: 1rem; font-weight: 600; }
+.reviewer-info span { color: var(--gray); font-size: 0.8rem; }
+
+/* Contact */
+.contact-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+.contact-info h3 { font-size: 1.8rem; color: var(--gold); margin-bottom: 2rem; }
+.contact-item { display: flex; align-items: center; gap: 1.2rem; margin-bottom: 1.5rem; padding: 1.2rem; background: var(--glass); border-radius: 16px; transition: var(--transition); border: 1px solid transparent; backdrop-filter: blur(10px); }
+.contact-item:hover { border-color: var(--glass-border); transform: translateX(8px); }
+.contact-item i { width: 50px; height: 50px; background: var(--glass); border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.2rem; border: 1px solid var(--glass-border); }
+.contact-item div h4 { color: var(--white); font-size: 1rem; margin-bottom: 0.3rem; font-weight: 600; }
+.contact-item div p, .contact-item div a { color: var(--gray); font-size: 0.95rem; text-decoration: none; transition: var(--transition); }
+.contact-item div a:hover { color: var(--gold); }
+.map-container { background: var(--glass); border-radius: 24px; height: 100%; min-height: 450px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid var(--glass-border); backdrop-filter: blur(10px); position: relative; overflow: hidden; }
+.map-container i { font-size: 4rem; color: var(--gold); margin-bottom: 1.5rem; opacity: 0.8; }
+.map-container h4 { color: var(--white); font-size: 1.3rem; margin-bottom: 0.5rem; }
+.map-container p { color: var(--gray); font-size: 0.9rem; }
+
+/* Footer */
+.footer { background: var(--black-light); padding: 5rem 2rem 2rem; border-top: 1px solid rgba(255,255,255,0.05); }
+.footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 4rem; }
+.footer-brand h3 { font-size: 1.8rem; color: var(--gold); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 10px; }
+.footer-brand p { color: var(--gray); font-size: 0.95rem; line-height: 1.8; margin-bottom: 1.5rem; }
+.footer-social { display: flex; gap: 0.8rem; }
+.footer-social a { width: 42px; height: 42px; background: var(--glass); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--white); text-decoration: none; transition: var(--transition); border: 1px solid var(--glass-border); }
+.footer-social a:hover { background: var(--gold); color: var(--black); border-color: var(--gold); transform: translateY(-3px); }
+.footer-links h4 { color: var(--gold); font-size: 1.1rem; margin-bottom: 1.5rem; font-weight: 700; }
+.footer-links ul { list-style: none; }
+.footer-links li { margin-bottom: 0.9rem; }
+.footer-links a { color: var(--gray); text-decoration: none; font-size: 0.9rem; transition: var(--transition); display: flex; align-items: center; gap: 0.5rem; }
+.footer-links a:hover { color: var(--gold); padding-left: 5px; }
+.footer-links a::before { content: '›'; color: var(--gold); opacity: 0; transition: var(--transition); }
+.footer-links a:hover::before { opacity: 1; }
+.footer-bottom { text-align: center; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05); color: var(--gray); font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.footer-bottom a { color: var(--gold); text-decoration: none; }
+
+/* Inquiry Modal */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 3000; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: var(--transition); padding: 1rem; backdrop-filter: blur(10px); }
+.modal-overlay.active { opacity: 1; visibility: visible; }
+.modal { background: var(--black-light); border-radius: 28px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; transform: scale(0.9) translateY(20px); transition: var(--transition); border: 1px solid var(--glass-border); box-shadow: var(--shadow); }
+.modal-overlay.active .modal { transform: scale(1) translateY(0); }
+.modal-header { padding: 1.5rem 2rem; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: space-between; }
+.modal-header h3 { color: var(--gold); font-size: 1.3rem; display: flex; align-items: center; gap: 0.8rem; }
+.modal-close { background: none; border: none; color: var(--gray); font-size: 1.5rem; cursor: pointer; transition: var(--transition); width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+.modal-close:hover { background: var(--glass); color: var(--red-light); }
+.modal-body { padding: 2rem; }
+.form-group { margin-bottom: 1.5rem; }
+.form-group label { display: block; color: var(--gray); margin-bottom: 0.6rem; font-size: 0.9rem; font-weight: 500; }
+.form-group input, .form-group textarea, .form-group select { width: 100%; padding: 1rem 1.2rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; background: var(--card); color: var(--white); font-size: 1rem; transition: var(--transition); font-family: inherit; }
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 20px rgba(255,215,0,0.1); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-group input::placeholder, .form-group textarea::placeholder { color: var(--gray-dark); }
+.submit-btn { width: 100%; padding: 1.1rem; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--black); border: none; border-radius: 14px; font-weight: 800; font-size: 1rem; cursor: pointer; transition: var(--transition); font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 0.6rem; }
+.submit-btn:hover { transform: translateY(-2px); box-shadow: var(--gold-glow); }
+
+/* Admin Panel */
+.admin-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 5000; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: var(--transition); backdrop-filter: blur(10px); }
+.admin-overlay.active { opacity: 1; visibility: visible; }
+.admin-panel { background: var(--black-light); border-radius: 28px; width: 100%; max-width: 1000px; max-height: 92vh; overflow: hidden; display: flex; flex-direction: column; transform: scale(0.9) translateY(20px); transition: var(--transition); border: 1px solid var(--glass-border); box-shadow: var(--shadow); }
+.admin-overlay.active .admin-panel { transform: scale(1) translateY(0); }
+.admin-header { padding: 1.5rem 2rem; background: var(--card); border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: space-between; }
+.admin-header h2 { color: var(--gold); font-size: 1.3rem; display: flex; align-items: center; gap: 0.8rem; }
+.admin-close { background: none; border: none; color: var(--gray); font-size: 1.5rem; cursor: pointer; transition: var(--transition); width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+.admin-close:hover { background: var(--glass); color: var(--red-light); }
+.admin-body { flex: 1; overflow-y: auto; padding: 2rem; }
+.admin-tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 1rem; }
+.admin-tab { padding: 0.8rem 1.5rem; background: none; border: none; color: var(--gray); cursor: pointer; font-weight: 600; font-size: 0.9rem; border-radius: 12px; transition: var(--transition); font-family: inherit; }
+.admin-tab:hover { color: var(--white); background: var(--glass); }
+.admin-tab.active { color: var(--gold); background: rgba(255,215,0,0.1); border: 1px solid var(--glass-border); }
+.admin-section { display: none; }
+.admin-section.active { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
+.admin-stat-card { background: var(--card); padding: 1.5rem; border-radius: 16px; text-align: center; border: 1px solid rgba(255,255,255,0.05); transition: var(--transition); }
+.admin-stat-card:hover { border-color: var(--glass-border); transform: translateY(-3px); }
+.admin-stat-card h3 { font-size: 2rem; color: var(--gold); margin-bottom: 0.3rem; font-weight: 800; }
+.admin-stat-card p { color: var(--gray); font-size: 0.85rem; }
+.admin-stat-card .stat-icon { font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--red-light); }
+
+.admin-food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.admin-food-item { background: var(--card); border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); transition: var(--transition); }
+.admin-food-item:hover { border-color: var(--glass-border); }
+.admin-food-item img { width: 100%; height: 140px; object-fit: cover; }
+.admin-food-info { padding: 1rem; }
+.admin-food-info h4 { color: var(--white); font-size: 0.9rem; margin-bottom: 0.3rem; font-weight: 600; }
+.admin-food-info .admin-food-cat { color: var(--gray); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+.admin-food-info .admin-food-status { font-size: 0.75rem; margin-top: 0.3rem; display: flex; align-items: center; gap: 0.3rem; }
+.admin-food-info .admin-food-status.available { color: #4CAF50; }
+.admin-food-info .admin-food-status.unavailable { color: var(--gray); }
+.admin-food-actions { display: flex; gap: 0.5rem; padding: 0 1rem 1rem; }
+.admin-btn-sm { flex: 1; padding: 0.6rem; border: none; border-radius: 10px; cursor: pointer; font-size: 0.8rem; font-weight: 600; transition: var(--transition); font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 0.3rem; }
+.admin-btn-edit { background: var(--glass); color: var(--gold); border: 1px solid var(--glass-border); }
+.admin-btn-edit:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
+.admin-btn-delete { background: var(--glass); color: var(--red-light); border: 1px solid rgba(198,40,40,0.2); }
+.admin-btn-delete:hover { background: var(--red); color: var(--white); border-color: var(--red); }
+.admin-btn-toggle { background: var(--glass); color: var(--gray); border: 1px solid rgba(255,255,255,0.1); }
+.admin-btn-toggle:hover { background: rgba(76,175,80,0.1); color: #4CAF50; border-color: rgba(76,175,80,0.3); }
+.admin-btn-toggle.off:hover { background: rgba(244,67,54,0.1); color: #F44336; border-color: rgba(244,67,54,0.3); }
+
+.add-food-form { background: var(--card); padding: 2rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05); }
+.add-food-form h3 { color: var(--gold); margin-bottom: 1.5rem; font-size: 1.2rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group.checkbox { display: flex; align-items: center; gap: 0.8rem; }
+.form-group.checkbox input { width: auto; width: 20px; height: 20px; accent-color: var(--gold); }
+.form-group.checkbox label { margin-bottom: 0; cursor: pointer; }
+.image-preview { width: 100%; height: 200px; border-radius: 14px; overflow: hidden; margin-top: 0.5rem; border: 1px dashed var(--glass-border); display: flex; align-items: center; justify-content: center; background: var(--glass); }
+.image-preview img { width: 100%; height: 100%; object-fit: cover; }
+.image-preview i { font-size: 3rem; color: var(--gray); }
+.add-food-btn { width: 100%; padding: 1rem; background: linear-gradient(135deg, var(--red), var(--red-dark)); color: var(--white); border: none; border-radius: 14px; font-weight: 700; cursor: pointer; transition: var(--transition); font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin-top: 1rem; }
+.add-food-btn:hover { box-shadow: 0 8px 25px rgba(198,40,40,0.4); transform: translateY(-2px); }
+
+.login-form { max-width: 400px; margin: 0 auto; text-align: center; padding: 2rem; }
+.login-form h3 { color: var(--gold); margin-bottom: 0.5rem; font-size: 1.5rem; }
+.login-form p { color: var(--gray); margin-bottom: 2.5rem; font-size: 0.95rem; }
+.login-form .form-group { text-align: left; }
+.login-btn { width: 100%; padding: 1rem; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--black); border: none; border-radius: 14px; font-weight: 800; font-size: 1rem; cursor: pointer; transition: var(--transition); font-family: inherit; margin-top: 1rem; display: flex; align-items: center; justify-content: center; gap: 0.6rem; }
+.login-btn:hover { box-shadow: var(--gold-glow); transform: translateY(-2px); }
+
+/* Floating Buttons */
+.floating-buttons { position: fixed; bottom: 30px; right: 30px; z-index: 999; display: flex; flex-direction: column; gap: 1rem; }
+.floating-btn { width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.5rem; cursor: pointer; transition: var(--transition); border: none; box-shadow: 0 5px 20px rgba(0,0,0,0.3); text-decoration: none; position: relative; }
+.floating-btn:hover { transform: scale(1.1) translateY(-3px); }
+.floating-btn .float-label { position: absolute; right: 70px; background: var(--card); color: var(--white); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; opacity: 0; transition: var(--transition); border: 1px solid var(--glass-border); pointer-events: none; }
+.floating-btn:hover .float-label { opacity: 1; transform: translateX(-5px); }
+.float-whatsapp { background: #25D366; }
+.float-whatsapp:hover { box-shadow: 0 8px 30px rgba(37,211,102,0.4); }
+.float-admin { background: var(--gold); color: var(--black); }
+.float-admin:hover { box-shadow: var(--gold-glow); }
+
+/* Toast */
+.toast-container { position: fixed; top: 100px; right: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 0.6rem; }
+.toast { background: var(--card); color: var(--white); padding: 1rem 1.5rem; border-radius: 14px; border-left: 4px solid var(--gold); box-shadow: var(--shadow); display: flex; align-items: center; gap: 0.8rem; animation: slideIn 0.3s ease; min-width: 320px; backdrop-filter: blur(10px); border: 1px solid var(--glass-border); border-left-width: 4px; }
+.toast.success { border-left-color: #4CAF50; }
+.toast.error { border-left-color: var(--red); }
+.toast.info { border-left-color: #2196F3; }
+@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes slideOut { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
+.toast.hiding { animation: slideOut 0.3s ease forwards; }
+
+/* Mobile Menu */
+.mobile-menu { position: fixed; top: 0; right: -100%; width: 85%; max-width: 380px; height: 100%; background: var(--black-light); z-index: 1500; transition: var(--transition); padding: 2rem; display: flex; flex-direction: column; border-left: 1px solid var(--glass-border); }
+.mobile-menu.active { right: 0; }
+.mobile-menu-close { align-self: flex-end; background: none; border: none; color: var(--gold); font-size: 1.5rem; cursor: pointer; margin-bottom: 2rem; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+.mobile-menu-close:hover { background: var(--glass); }
+.mobile-menu-links { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.mobile-menu-links a { color: var(--white); text-decoration: none; font-size: 1.1rem; font-weight: 600; transition: var(--transition); display: flex; align-items: center; gap: 1rem; padding: 1rem; border-radius: 12px; }
+.mobile-menu-links a:hover { color: var(--gold); background: var(--glass); }
+.mobile-menu-links a i { color: var(--gold); width: 24px; }
+.mobile-menu-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1400; opacity: 0; visibility: hidden; transition: var(--transition); backdrop-filter: blur(5px); }
+.mobile-menu-overlay.active { opacity: 1; visibility: visible; }
+
+/* Animations */
+.animate-on-scroll { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .about-container, .contact-container { grid-template-columns: 1fr; gap: 3rem; }
+    .footer-container { grid-template-columns: 1fr 1fr; }
+    .admin-stats { grid-template-columns: repeat(2, 1fr); }
+    .form-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .mobile-menu-btn { display: block; }
+    .hero-stats { gap: 2rem; }
+    .stat-item::after { display: none; }
+    .stat-number { font-size: 2rem; }
+    .about-features { grid-template-columns: 1fr; }
+    .footer-container { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
+    .footer-social { justify-content: center; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .floating-buttons { bottom: 20px; right: 20px; }
+    .floating-btn { width: 50px; height: 50px; font-size: 1.3rem; }
+    .featured-card { min-width: 300px; }
+    .food-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+    .hero-buttons { flex-direction: column; align-items: center; }
+    .btn-glow, .btn-outline-gold { width: 100%; justify-content: center; }
+    .admin-stats { grid-template-columns: 1fr; }
+    .admin-food-grid { grid-template-columns: 1fr; }
+    .featured-card { min-width: 280px; }
+    .food-card-actions { flex-direction: column; }
+}
+</style>
+<base target="_blank">
+</head>
+<body>
+<!-- Loading Screen -->
+<div class="loading-screen" id="loadingScreen">
+    <div class="loading-logo">තෙම්පරාදුව</div>
+    <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+</div>
+
+<!-- Offer Banner -->
+<div class="offer-banner" id="offerBanner">
+    <i class="fas fa-gift"></i> Special Offer: Free Delivery Available! | විශේෂ දීමනා: නොමිලේ බෙදාහැරීම ලබා ගන්න!
+</div>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="#" class="nav-logo"><i class="fas fa-utensils"></i> තෙම්පරාදුව</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#why-us">Why Us</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="admin-btn" onclick="openAdmin()"><i class="fas fa-lock"></i> Admin</button>
+        </div>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+    </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="toggleMobileMenu()"></div>
+<div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" onclick="toggleMobileMenu()"><i class="fas fa-times"></i></button>
+    <ul class="mobile-menu-links">
+        <li><a href="#home" onclick="toggleMobileMenu()"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="#menu" onclick="toggleMobileMenu()"><i class="fas fa-utensils"></i> Menu</a></li>
+        <li><a href="#about" onclick="toggleMobileMenu()"><i class="fas fa-info-circle"></i> About</a></li>
+        <li><a href="#why-us" onclick="toggleMobileMenu()"><i class="fas fa-star"></i> Why Us</a></li>
+        <li><a href="#reviews" onclick="toggleMobileMenu()"><i class="fas fa-comments"></i> Reviews</a></li>
+        <li><a href="#contact" onclick="toggleMobileMenu()"><i class="fas fa-phone"></i> Contact</a></li>
+        <li><a href="#" onclick="openAdmin(); toggleMobileMenu();"><i class="fas fa-cog"></i> Admin Panel</a></li>
+    </ul>
+</div>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-crown"></i> Premium Sri Lankan Homemade Food</div>
+        <h1 class="hero-title">තෙම්පරාදුව</h1>
+        <p class="hero-subtitle">Themparaduwa</p>
+        <p class="hero-slogan">
+            <span class="si">සැබෑ ශ්‍රී ලාංකික ගෘහස්ථ රසවත් ආහාර ඔබගේ දොරකඩටම</span><br>
+            <span style="opacity:0.7;font-size:0.95rem;">Authentic Sri Lankan homemade flavors delivered to your doorstep with love and care</span>
+        </p>
+        <div class="hero-buttons">
+            <a href="#menu" class="btn-glow"><i class="fas fa-utensils"></i> Explore Menu / මෙනුව බලන්න</a>
+            <a href="https://wa.me/94725018517" target="_blank" class="btn-outline-gold"><i class="fab fa-whatsapp"></i> WhatsApp Order</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item"><div class="stat-number" id="heroStatItems">20+</div><div class="stat-label">Food Items</div></div>
+            <div class="stat-item"><div class="stat-number">500+</div><div class="stat-label">Happy Customers</div></div>
+            <div class="stat-item"><div class="stat-number">4.9</div><div class="stat-label">Rating</div></div>
+            <div class="stat-item"><div class="stat-number">30min</div><div class="stat-label">Fast Response</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Foods -->
+<section class="featured-section" id="featured">
+    <div class="section-header animate-on-scroll">
+        <div class="section-label">Featured</div>
+        <h2 class="section-title">Featured Foods / විශේෂ ආහාර</h2>
+        <p class="section-desc">Our most popular and recommended homemade dishes</p>
+    </div>
+    <div class="featured-slider" id="featuredSlider"></div>
+</section>
+
+<!-- Menu Section -->
+<section id="menu">
+    <div class="section-header animate-on-scroll">
+        <div class="section-label">Our Menu</div>
+        <h2 class="section-title">අපගේ මෙනුව</h2>
+        <p class="section-desc">Browse our delicious homemade Sri Lankan dishes and order directly</p>
+    </div>
+    <div class="search-filter-bar animate-on-scroll">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search food... / ආහාර සොයන්න..." oninput="filterFoods()">
+        </div>
+        <div class="category-filters" id="categoryFilters">
+            <button class="filter-btn active" onclick="filterByCategory('all')">All</button>
+            <button class="filter-btn" onclick="filterByCategory('rice')">Rice</button>
+            <button class="filter-btn" onclick="filterByCategory('kottu')">Kottu</button>
+            <button class="filter-btn" onclick="filterByCategory('biriyani')">Biriyani</button>
+            <button class="filter-btn" onclick="filterByCategory('sides')">Sides</button>
+            <button class="filter-btn" onclick="filterByCategory('special')">Special</button>
+        </div>
+    </div>
+    <div class="food-grid" id="foodGrid"></div>
+</section>
+
+<!-- About Section -->
+<section class="about-section" id="about">
+    <div class="about-container">
+        <div class="about-image animate-on-scroll">
+            <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800&q=80" alt="Sri Lankan Food">
+        </div>
+        <div class="about-content animate-on-scroll">
+            <div class="section-label">About Us</div>
+            <h2>අපි ගැන</h2>
+            <p>Welcome to <span class="highlight">තෙම්පරාදුව (Themparaduwa)</span>, a passionate homemade food business founded by <span class="highlight">R. Rayan Rasheendra</span>. We bring the authentic taste of Sri Lankan home cooking directly to your table.</p>
+            <p>Every dish we prepare carries the warmth of a Sri Lankan household, made with fresh ingredients, traditional recipes, and a whole lot of love. From spicy kottu to aromatic biriyani, we ensure every bite reminds you of home.</p>
+            <p style="color:var(--gold-light);font-size:1.05rem;">අපගේ ආහාර සෑදී ඇත්තේ පිරිසිදු, නැවුම් ද්‍රව්‍ය භාවිතයෙනි. සාම්ප්‍රදායික ශ්‍රී ලාංකික රසවත් ආහාර ඔබගේ නිවසටම ගෙන එන්නෙමු.</p>
+            <div class="about-features">
+                <div class="about-feature"><i class="fas fa-check-circle"></i><span>Fresh Ingredients</span></div>
+                <div class="about-feature"><i class="fas fa-check-circle"></i><span>Traditional Recipes</span></div>
+                <div class="about-feature"><i class="fas fa-check-circle"></i><span>Hygienic Kitchen</span></div>
+                <div class="about-feature"><i class="fas fa-check-circle"></i><span>Fast Delivery</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section id="why-us">
+    <div class="section-header animate-on-scroll">
+        <div class="section-label">Why Choose Us</div>
+        <h2 class="section-title">ඇයි අපිව තෝරන්නේ?</h2>
+        <p class="section-desc">We go above and beyond to deliver the best homemade food experience</p>
+    </div>
+    <div class="features-grid">
+        <div class="feature-card animate-on-scroll">
+            <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+            <h3>Fresh Homemade Food</h3>
+            <p>නැවුම් ගෘහස්ථ ආහාර<br>Prepared fresh daily with quality ingredients</p>
+        </div>
+        <div class="feature-card animate-on-scroll">
+            <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3>Hygienic Preparation</h3>
+            <p>පිරිසිදු පිසීම<br>Strict hygiene standards in our kitchen</p>
+        </div>
+        <div class="feature-card animate-on-scroll">
+            <div class="feature-icon"><i class="fas fa-heart"></i></div>
+            <h3>Traditional Taste</h3>
+            <p>සාම්ප්‍රදායික රසය<br>Authentic Sri Lankan flavors</p>
+        </div>
+        <div class="feature-card animate-on-scroll">
+            <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+            <h3>Fast Response</h3>
+            <p>වේගවත් ප්‍රතිචාර<br>Quick order processing</p>
+        </div>
+        <div class="feature-card animate-on-scroll">
+            <div class="feature-icon"><i class="fas fa-smile"></i></div>
+            <h3>Friendly Service</h3>
+            <p>හිතකර සේවාව<br>Customer-first approach</p>
+        </div>
+    </div>
+</section>
+
+<!-- Reviews -->
+<section class="reviews-section" id="reviews">
+    <div class="section-header animate-on-scroll">
+        <div class="section-label">Testimonials</div>
+        <h2 class="section-title">පාරිභෝගික ඇගයීම්</h2>
+        <p class="section-desc">What our customers say about us</p>
+    </div>
+    <div class="reviews-grid">
+        <div class="review-card animate-on-scroll">
+            <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <p class="review-text">"The best homemade food I have ever tasted! The chicken kottu was absolutely amazing. The flavors were authentic and the delivery was super fast. Will definitely order again!"</p>
+            <div class="reviewer">
+                <div class="reviewer-avatar">N</div>
+                <div class="reviewer-info"><h4>Nimal Perera</h4><span>Colombo</span></div>
+            </div>
+        </div>
+        <div class="review-card animate-on-scroll">
+            <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <p class="review-text">"Authentic Sri Lankan taste delivered to my doorstep. The biriyani was flavorful and the portions were generous. The wambatu moju is a must-try! Highly recommended!"</p>
+            <div class="reviewer">
+                <div class="reviewer-avatar">S</div>
+                <div class="reviewer-info"><h4>Sanduni Fernando</h4><span>Gampaha</span></div>
+            </div>
+        </div>
+        <div class="review-card animate-on-scroll">
+            <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+            <p class="review-text">"Great service and delicious food. The chili paste and lunu dehi are my favorites. Quick delivery and very friendly service. The quality is outstanding for homemade food!"</p>
+            <div class="reviewer">
+                <div class="reviewer-avatar">K</div>
+                <div class="reviewer-info"><h4>Kasun Silva</h4><span>Kalutara</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+    <div class="section-header animate-on-scroll">
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-title">අමතන්න</h2>
+        <p class="section-desc">Order now or send us an inquiry. We are here to serve you!</p>
+    </div>
+    <div class="contact-container">
+        <div class="contact-info animate-on-scroll">
+            <h3>Contact Information</h3>
+            <div class="contact-item">
+                <i class="fas fa-user"></i>
+                <div><h4>Owner</h4><p>R. Rayan Rasheendra</p></div>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <div><h4>Phone</h4><a href="tel:+94725018517">072 501 8517</a></div>
+            </div>
+            <div class="contact-item">
+                <i class="fab fa-whatsapp"></i>
+                <div><h4>WhatsApp</h4><a href="https://wa.me/94725018517" target="_blank">072 501 8517</a></div>
+            </div>
+            <div class="contact-item">
+                <i class="fab fa-facebook"></i>
+                <div><h4>Facebook</h4><a href="https://www.facebook.com/profile.php?id=61590598074743" target="_blank">Themparaduwa</a></div>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div><h4>Location</h4><p>Sri Lanka</p></div>
+            </div>
+        </div>
+        <div class="map-container animate-on-scroll">
+            <i class="fas fa-map-marked-alt"></i>
+            <h4>Our Location</h4>
+            <p>Sri Lanka</p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <h3><i class="fas fa-utensils"></i> තෙම්පරාදුව</h3>
+            <p>Authentic Sri Lankan homemade food delivered to your doorstep. Taste the tradition, feel the love. Every dish is prepared with care using fresh, quality ingredients.</p>
+            <div class="footer-social">
+                <a href="https://www.facebook.com/profile.php?id=61590598074743" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://wa.me/94725018517" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-links">
+            <h4>Categories</h4>
+            <ul>
+                <li><a href="#menu">Rice Varieties</a></li>
+                <li><a href="#menu">Kottu</a></li>
+                <li><a href="#menu">Biriyani</a></li>
+                <li><a href="#menu">Side Dishes</a></li>
+            </ul>
+        </div>
+        <div class="footer-links">
+            <h4>Contact</h4>
+            <ul>
+                <li><a href="tel:+94725018517">072 501 8517</a></li>
+                <li><a href="https://wa.me/94725018517">WhatsApp</a></li>
+                <li><a href="#">Sri Lanka</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p> 2025 තෙම්පරාදුව (Themparaduwa). All Rights Reserved.</p>
+        <p>Designed with <i class="fas fa-heart" style="color:var(--red);"></i> for R. Rayan Rasheendra</p>
+    </div>
+</footer>
+
+<!-- Inquiry Modal -->
+<div class="modal-overlay" id="inquiryModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3><i class="fas fa-comment-dots"></i> Send Inquiry</h3>
+            <button class="modal-close" onclick="closeInquiry()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>Your Name / ඔබගේ නම *</label>
+                <input type="text" id="inquiryName" placeholder="Enter your name">
+            </div>
+            <div class="form-group">
+                <label>Phone Number / දුරකථන අංකය *</label>
+                <input type="tel" id="inquiryPhone" placeholder="07X XXX XXXX">
+            </div>
+            <div class="form-group">
+                <label>Food Item / ආහාර වර්ගය</label>
+                <input type="text" id="inquiryFood" placeholder="Which food are you interested in?" readonly>
+            </div>
+            <div class="form-group">
+                <label>Message / පණිවිඩය</label>
+                <textarea id="inquiryMessage" placeholder="Your questions or special requests..."></textarea>
+            </div>
+            <button class="submit-btn" onclick="sendInquiry()"><i class="fab fa-whatsapp"></i> Send via WhatsApp</button>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Panel -->
+<div class="admin-overlay" id="adminOverlay">
+    <div class="admin-panel">
+        <div class="admin-header">
+            <h2><i class="fas fa-cog"></i> Admin Dashboard</h2>
+            <button class="admin-close" onclick="closeAdmin()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="admin-body" id="adminBody">
+            <div id="adminLogin">
+                <div class="login-form">
+                    <h3><i class="fas fa-lock"></i> Admin Login</h3>
+                    <p>Enter your password to access the admin dashboard</p>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="adminPassword" placeholder="Enter admin password">
+                    </div>
+                    <button class="login-btn" onclick="adminLogin()"><i class="fas fa-sign-in-alt"></i> Login</button>
+                </div>
+            </div>
+            <div id="adminDashboard" style="display:none;">
+                <div class="admin-stats">
+                    <div class="admin-stat-card">
+                        <div class="stat-icon"><i class="fas fa-utensils"></i></div>
+                        <h3 id="statTotalItems">0</h3>
+                        <p>Total Food Items</p>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                        <h3 id="statAvailable">0</h3>
+                        <p>Available</p>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="stat-icon"><i class="fas fa-times-circle"></i></div>
+                        <h3 id="statOutOfStock">0</h3>
+                        <p>Out of Stock</p>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="stat-icon"><i class="fas fa-star"></i></div>
+                        <h3 id="statFeatured">0</h3>
+                        <p>Featured</p>
+                    </div>
+                </div>
+                <div class="admin-tabs">
+                    <button class="admin-tab active" onclick="switchAdminTab('foods')">All Foods</button>
+                    <button class="admin-tab" onclick="switchAdminTab('add')">Add New</button>
+                    <button class="admin-tab" onclick="switchAdminTab('orders')">Orders</button>
+                </div>
+                <div class="admin-section active" id="tab-foods">
+                    <div class="admin-food-grid" id="adminFoodGrid"></div>
+                </div>
+                <div class="admin-section" id="tab-add">
+                    <div class="add-food-form">
+                        <h3><i class="fas fa-plus-circle"></i> Add New Food Item</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Food Name (English) *</label>
+                                <input type="text" id="newFoodName" placeholder="e.g., Special Chicken Kottu">
+                            </div>
+                            <div class="form-group">
+                                <label>Food Name (Sinhala)</label>
+                                <input type="text" id="newFoodNameSi" placeholder="e.g., විශේෂ චිකන් කොත්තු">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Category *</label>
+                                <select id="newFoodCategory">
+                                    <option value="rice">Rice Varieties</option>
+                                    <option value="kottu">Kottu Varieties</option>
+                                    <option value="biriyani">Biriyani Varieties</option>
+                                    <option value="sides">Side Dishes</option>
+                                    <option value="special">Special Foods</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Availability</label>
+                                <select id="newFoodAvailable">
+                                    <option value="true">Available</option>
+                                    <option value="false">Out of Stock</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="newFoodDesc" placeholder="Describe the food item..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Image URL</label>
+                            <input type="text" id="newFoodImage" placeholder="Enter image URL or leave for default" oninput="previewImage()">
+                            <div class="image-preview" id="imagePreview"><i class="fas fa-image"></i></div>
+                        </div>
+                        <div class="form-group checkbox">
+                            <input type="checkbox" id="newFoodFeatured">
+                            <label for="newFoodFeatured">Mark as Featured Item</label>
+                        </div>
+                        <button class="add-food-btn" onclick="addNewFood()"><i class="fas fa-plus"></i> Add Food to Menu</button>
+                    </div>
+                </div>
+                <div class="admin-section" id="tab-orders">
+                    <div style="text-align:center;padding:3rem;color:var(--gray);">
+                        <i class="fas fa-clipboard-list" style="font-size:3rem;margin-bottom:1rem;display:block;color:var(--black-lighter);"></i>
+                        <h4 style="color:var(--white);margin-bottom:0.5rem;">Order Management</h4>
+                        <p>All customer inquiries and orders are received via WhatsApp at <strong style="color:var(--gold);">072 501 8517</strong>.</p>
+                        <p style="margin-top:1rem;">Customers can order directly through the website or WhatsApp.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Floating Buttons -->
+<div class="floating-buttons">
+    <a href="https://wa.me/94725018517" target="_blank" class="floating-btn float-whatsapp" title="Order via WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="float-label">WhatsApp Order</span>
+    </a>
+    <button class="floating-btn float-admin" onclick="openAdmin()" title="Admin Panel">
+        <i class="fas fa-cog"></i>
+        <span class="float-label">Admin Panel</span>
+    </button>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+//  CENTRAL DATABASE - Single Source of Truth (NO PRICES)
+// ═══════════════════════════════════════════════════════════════
+const DB = {
+    defaultFoods: [
+        { id: 1, name: "Chicken Fried Rice", nameSi: "චිකන් ෆ්‍රයිඩ් රයිස්", category: "rice", image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=500&q=80", description: "Aromatic fried rice with tender chicken pieces, fresh vegetables, and special spices", available: true, featured: true },
+        { id: 2, name: "Egg Fried Rice", nameSi: "එග් ෆ්‍රයිඩ් රයිස්", category: "rice", image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=500&q=80", description: "Classic fried rice with scrambled eggs, spring onions, and fresh vegetables", available: true, featured: false },
+        { id: 3, name: "Mixed Fried Rice", nameSi: "මික්ස්ඩ් ෆ්‍රයිඩ් රයිස්", category: "rice", image: "https://images.unsplash.com/photo-1596560548464-f010549b84d7?w=500&q=80", description: "Special fried rice with chicken, egg, prawns, and mixed vegetables", available: true, featured: true },
+        { id: 4, name: "Chicken Kottu", nameSi: "චිකන් කොත්තු", category: "kottu", image: "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=500&q=80", description: "Sri Lankan style chopped godamba roti with spiced chicken and vegetables", available: true, featured: true },
+        { id: 5, name: "Cheese Kottu", nameSi: "චීස් කොත්තු", category: "kottu", image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=500&q=80", description: "Creamy kottu loaded with melted cheese, chicken, and special sauce", available: true, featured: true },
+        { id: 6, name: "Egg Kottu", nameSi: "එග් කොත්තු", category: "kottu", image: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=500&q=80", description: "Classic kottu with scrambled eggs, vegetables, and traditional spices", available: true, featured: false },
+        { id: 7, name: "Seafood Kottu", nameSi: "සීෆුඩ් කොත්තු", category: "kottu", image: "https://images.unsplash.com/photo-1534080564583-6be75777b70a?w=500&q=80", description: "Delicious kottu with prawns, cuttlefish, and crab meat", available: true, featured: false },
+        { id: 8, name: "Chicken Biriyani", nameSi: "චිකන් බිරියානි", category: "biriyani", image: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=500&q=80", description: "Fragrant basmati rice with spiced chicken, boiled egg, and raita", available: true, featured: true },
+        { id: 9, name: "Egg Biriyani", nameSi: "එග් බිරියානි", category: "biriyani", image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=500&q=80", description: "Aromatic biriyani with boiled eggs, special spices, and cucumber raita", available: true, featured: false },
+        { id: 10, name: "Wambatu Moju", nameSi: "වම්බටු මොජු", category: "sides", image: "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=500&q=80", description: "Sweet and spicy caramelized eggplant pickle with onions and chili", available: true, featured: true },
+        { id: 11, name: "Chili Paste", nameSi: "සම්බෝල්", category: "sides", image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500&q=80", description: "Spicy Sri Lankan pol sambol with coconut, chili, and lime", available: true, featured: false },
+        { id: 12, name: "Lunu Dehi", nameSi: "ලුණු දෙහි", category: "sides", image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80", description: "Traditional lime pickle with chili, mustard, and aromatic spices", available: true, featured: false },
+        { id: 13, name: "Chicken Cutlets", nameSi: "චිකන් කට්ලට්", category: "sides", image: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=500&q=80", description: "Crispy deep-fried chicken and potato cutlets (per piece)", available: true, featured: false },
+        { id: 14, name: "Vegetable Rolls", nameSi: "එළවළු රෝල්ස්", category: "sides", image: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=500&q=80", description: "Crispy vegetable spring rolls with cabbage and carrots (per piece)", available: true, featured: false },
+        { id: 15, name: "Fish Cutlets", nameSi: "මාළු කට්ලට්", category: "sides", image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=500&q=80", description: "Spicy fish cutlets with tuna and potato filling (per piece)", available: true, featured: false },
+        { id: 16, name: "Special Rice & Curry", nameSi: "විශේෂ රයිස් ඇන්ඩ් කරි", category: "special", image: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=500&q=80", description: "Traditional Sri Lankan rice with 3 vegetable curries, papadum, and sambol", available: true, featured: true },
+        { id: 17, name: "Chicken Sandwich", nameSi: "චිකන් සැන්ඩ්විච්", category: "special", image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500&q=80", description: "Grilled chicken sandwich with fresh lettuce, tomato, and special sauce", available: true, featured: false },
+        { id: 18, name: "Vegetable Kottu", nameSi: "එළවළු කොත්තු", category: "kottu", image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80", description: "Healthy vegetable kottu with fresh greens, carrots, and leeks", available: true, featured: false },
+        { id: 19, name: "Beef Kottu", nameSi: "බීෆ් කොත්තු", category: "kottu", image: "https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80", description: "Spicy beef kottu with tender beef pieces and special gravy", available: true, featured: false },
+        { id: 20, name: "Prawn Biriyani", nameSi: "කරවල බිරියානි", category: "biriyani", image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=500&q=80", description: "Premium biriyani with large prawns, saffron rice, and special spices", available: true, featured: true },
+    ],
+    load() {
+        const stored = localStorage.getItem('themparaduwa_db_v2');
+        if (stored) { try { return JSON.parse(stored); } catch(e) { return [...this.defaultFoods]; } }
+        return [...this.defaultFoods];
+    },
+    save(foods) { localStorage.setItem('themparaduwa_db_v2', JSON.stringify(foods)); },
+    reset() { localStorage.removeItem('themparaduwa_db_v2'); return [...this.defaultFoods]; }
+};
+
+// ═══════════════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════════════
+let foods = DB.load();
+let currentCategory = 'all';
+let isAdminLoggedIn = false;
+let currentInquiryFood = null;
+
+// ═══════════════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(() => { document.getElementById('loadingScreen').classList.add('hidden'); }, 2500);
+    createParticles();
+    renderAll();
+    initScrollAnimations();
+    window.addEventListener('scroll', () => {
+        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { closeInquiry(); closeAdmin(); }
+    });
+});
+
+function createParticles() {
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 40; i++) {
+        const p = document.createElement('div'); p.className = 'particle';
+        p.style.left = Math.random() * 100 + '%'; p.style.animationDelay = Math.random() * 25 + 's';
+        p.style.animationDuration = (15 + Math.random() * 15) + 's';
+        p.style.width = (2 + Math.random() * 3) + 'px'; p.style.height = p.style.width;
+        container.appendChild(p);
+    }
+}
+
+function initScrollAnimations() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  RENDER ALL - Updates EVERYTHING from database
+// ═══════════════════════════════════════════════════════════════
+function renderAll() {
+    renderFoods();
+    renderFeatured();
+    updateHeroStats();
+    if (isAdminLoggedIn) { updateAdminStats(); renderAdminFoods(); }
+}
+
+function updateHeroStats() { document.getElementById('heroStatItems').textContent = foods.length + '+'; }
+
+function getCategoryName(cat) {
+    const names = { rice: 'Rice Varieties', kottu: 'Kottu Varieties', biriyani: 'Biriyani Varieties', sides: 'Side Dishes', special: 'Special Foods' };
+    return names[cat] || cat;
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  FEATURED SLIDER (NO PRICES)
+// ═══════════════════════════════════════════════════════════════
+function renderFeatured() {
+    const slider = document.getElementById('featuredSlider');
+    const featured = foods.filter(f => f.featured && f.available);
+    if (featured.length === 0) {
+        slider.innerHTML = '<div style="min-width:100%;text-align:center;padding:3rem;color:var(--gray);">No featured items available</div>';
+        return;
+    }
+    slider.innerHTML = featured.map(food => `
+        <div class="featured-card">
+            <div class="featured-card-image">
+                <img src="${food.image}" alt="${food.name}" loading="lazy">
+                <span class="featured-card-badge"><i class="fas fa-star"></i> Featured</span>
+            </div>
+            <div class="featured-card-content">
+                <h4 class="featured-card-title">${food.name}</h4>
+                <p class="featured-card-desc">${food.description.substring(0, 60)}...</p>
+                <button class="featured-card-btn" onclick="openInquiry(${food.id})"><i class="fas fa-comment-dots"></i> Order Now</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  FOOD GRID (NO PRICES ANYWHERE)
+// ═══════════════════════════════════════════════════════════════
+function renderFoods() {
+    const grid = document.getElementById('foodGrid');
+    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+    let filtered = foods.filter(food => {
+        const matchesSearch = food.name.toLowerCase().includes(searchTerm) ||
+                             (food.nameSi && food.nameSi.includes(searchTerm)) ||
+                             food.description.toLowerCase().includes(searchTerm) ||
+                             getCategoryName(food.category).toLowerCase().includes(searchTerm);
+        const matchesCategory = currentCategory === 'all' || food.category === currentCategory;
+        return matchesSearch && matchesCategory;
+    });
+    if (filtered.length === 0) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--gray);"><i class="fas fa-search" style="font-size:4rem;margin-bottom:1.5rem;display:block;color:var(--black-lighter);"></i><h3 style="color:var(--white);margin-bottom:0.5rem;">No items found</h3><p>Try adjusting your search or filter</p></div>';
+        return;
+    }
+    grid.innerHTML = filtered.map(food => `
+        <div class="food-card animate-on-scroll">
+            <div class="food-card-image">
+                <img src="${food.image}" alt="${food.name}" loading="lazy">
+                <div class="food-badges">
+                    ${food.featured ? '<span class="food-badge featured"><i class="fas fa-star"></i> Featured</span>' : ''}
+                    ${!food.available ? '<span class="food-badge out-of-stock">Out of Stock</span>' : ''}
+                </div>
+            </div>
+            <div class="food-card-content">
+                <div class="food-card-category">${getCategoryName(food.category)}</div>
+                <h3 class="food-card-title">${food.name}</h3>
+                <p class="food-card-desc">${food.description}</p>
+                <div class="food-card-actions">
+                    <button class="order-btn" onclick="openInquiry(${food.id})" ${!food.available ? 'disabled' : ''}>
+                        <i class="fas fa-comment-dots"></i> ${food.available ? 'Order Now' : 'Unavailable'}
+                    </button>
+                    <button class="whatsapp-btn" onclick="whatsappSingleOrder(${food.id})" title="Order via WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    `).join('');
+    setTimeout(() => {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.food-card.animate-on-scroll').forEach(el => observer.observe(el));
+    }, 100);
+}
+
+function filterByCategory(category) {
+    currentCategory = category;
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    renderFoods();
+}
+function filterFoods() { renderFoods(); }
+
+// ═══════════════════════════════════════════════════════════════
+//  INQUIRY MODAL (NO PRICES)
+// ═══════════════════════════════════════════════════════════════
+function openInquiry(foodId) {
+    const food = foods.find(f => f.id === foodId);
+    if (!food || !food.available) return;
+    currentInquiryFood = food;
+    document.getElementById('inquiryFood').value = food.name + (food.nameSi ? ' / ' + food.nameSi : '');
+    document.getElementById('inquiryModal').classList.add('active');
+}
+
+function closeInquiry() {
+    document.getElementById('inquiryModal').classList.remove('active');
+    currentInquiryFood = null;
+}
+
+function sendInquiry() {
+    const name = document.getElementById('inquiryName').value.trim();
+    const phone = document.getElementById('inquiryPhone').value.trim();
+    const foodItem = document.getElementById('inquiryFood').value;
+    const message = document.getElementById('inquiryMessage').value.trim();
+    if (!name || !phone) { showToast('Please fill in your name and phone number', 'error'); return; }
+    let waMessage = '*Inquiry from Themparaduwa Website*%0A%0A';
+    waMessage += '*Customer:* ' + name + '%0A';
+    waMessage += '*Phone:* ' + phone + '%0A';
+    if (foodItem) waMessage += '*Interested in:* ' + foodItem + '%0A';
+    if (message) waMessage += '%0A*Message:* ' + message + '%0A';
+    waMessage += '%0APlease contact me with price and availability details.';
+    window.open('https://wa.me/94725018517?text=' + waMessage, '_blank');
+    closeInquiry();
+    document.getElementById('inquiryName').value = '';
+    document.getElementById('inquiryPhone').value = '';
+    document.getElementById('inquiryMessage').value = '';
+    showToast('Inquiry sent via WhatsApp!', 'success');
+}
+
+function whatsappSingleOrder(foodId) {
+    const food = foods.find(f => f.id === foodId);
+    if (!food) return;
+    let message = '*Order from Themparaduwa*%0A%0A';
+    message += 'I would like to order:%0A';
+    message += '- ' + food.name + (food.nameSi ? ' (' + food.nameSi + ')' : '') + '%0A%0A';
+    message += 'Please send me the price and availability details.';
+    window.open('https://wa.me/94725018517?text=' + message, '_blank');
+    showToast('Opening WhatsApp for ' + food.name, 'success');
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  MOBILE MENU
+// ═══════════════════════════════════════════════════════════════
+function toggleMobileMenu() {
+    document.getElementById('mobileMenu').classList.toggle('active');
+    document.getElementById('mobileMenuOverlay').classList.toggle('active');
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  ADMIN PANEL
+// ═══════════════════════════════════════════════════════════════
+function openAdmin() { document.getElementById('adminOverlay').classList.add('active'); if (isAdminLoggedIn) showAdminDashboard(); }
+function closeAdmin() { document.getElementById('adminOverlay').classList.remove('active'); }
+
+function adminLogin() {
+    const password = document.getElementById('adminPassword').value;
+    if (password === '9517') { isAdminLoggedIn = true; showAdminDashboard(); showToast('Welcome to Admin Dashboard!', 'success'); }
+    else { showToast('Incorrect password! Try again.', 'error'); }
+}
+
+function showAdminDashboard() {
+    document.getElementById('adminLogin').style.display = 'none';
+    document.getElementById('adminDashboard').style.display = 'block';
+    updateAdminStats(); renderAdminFoods();
+}
+
+function updateAdminStats() {
+    document.getElementById('statTotalItems').textContent = foods.length;
+    document.getElementById('statAvailable').textContent = foods.filter(f => f.available).length;
+    document.getElementById('statOutOfStock').textContent = foods.filter(f => !f.available).length;
+    document.getElementById('statFeatured').textContent = foods.filter(f => f.featured).length;
+}
+
+function renderAdminFoods() {
+    const grid = document.getElementById('adminFoodGrid');
+    grid.innerHTML = foods.map(food => `
+        <div class="admin-food-item">
+            <img src="${food.image}" alt="${food.name}">
+            <div class="admin-food-info">
+                <h4>${food.name}</h4>
+                <p class="admin-food-cat">${getCategoryName(food.category)}</p>
+                <p class="admin-food-status ${food.available ? 'available' : 'unavailable'}">
+                    <i class="fas ${food.available ? 'fa-check-circle' : 'fa-times-circle'}"></i>
+                    ${food.available ? 'Available' : 'Out of Stock'}
+                </p>
+            </div>
+            <div class="admin-food-actions">
+                <button class="admin-btn-sm admin-btn-edit" onclick="editFood(${food.id})" title="Edit"><i class="fas fa-edit"></i></button>
+                <button class="admin-btn-sm admin-btn-toggle ${food.available ? '' : 'off'}" onclick="toggleFoodAvailability(${food.id})" title="Toggle">
+                    <i class="fas ${food.available ? 'fa-eye' : 'fa-eye-slash'}"></i>
+                </button>
+                <button class="admin-btn-sm admin-btn-delete" onclick="deleteFood(${food.id})" title="Delete"><i class="fas fa-trash"></i></button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function switchAdminTab(tab) {
+    document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('tab-' + tab).classList.add('active');
+}
+
+function addNewFood() {
+    const name = document.getElementById('newFoodName').value.trim();
+    const nameSi = document.getElementById('newFoodNameSi').value.trim();
+    const category = document.getElementById('newFoodCategory').value;
+    const available = document.getElementById('newFoodAvailable').value === 'true';
+    const description = document.getElementById('newFoodDesc').value.trim();
+    const image = document.getElementById('newFoodImage').value.trim() || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80';
+    const featured = document.getElementById('newFoodFeatured').checked;
+    if (!name) { showToast('Please enter a food name', 'error'); return; }
+    const newId = Math.max(...foods.map(f => f.id), 0) + 1;
+    foods.push({ id: newId, name, nameSi: nameSi || name, category, image, description: description || 'Delicious homemade Sri Lankan food', available, featured });
+    DB.save(foods); renderAll();
+    document.getElementById('newFoodName').value = '';
+    document.getElementById('newFoodNameSi').value = '';
+    document.getElementById('newFoodDesc').value = '';
+    document.getElementById('newFoodImage').value = '';
+    document.getElementById('newFoodFeatured').checked = false;
+    document.getElementById('imagePreview').innerHTML = '<i class="fas fa-image"></i>';
+    showToast('Food item added to menu!', 'success');
+    switchAdminTab('foods');
+    document.querySelector('.admin-tab').click();
+}
+
+function previewImage() {
+    const url = document.getElementById('newFoodImage').value.trim();
+    const preview = document.getElementById('imagePreview');
+    if (url) { preview.innerHTML = '<img src="' + url + '" alt="Preview" onerror="this.parentElement.innerHTML='<i class=\'fas fa-image\'></i>'">'; }
+    else { preview.innerHTML = '<i class="fas fa-image"></i>'; }
+}
+
+function deleteFood(id) {
+    if (!confirm('Are you sure you want to delete this item?')) return;
+    foods = foods.filter(f => f.id !== id);
+    DB.save(foods); renderAll();
+    showToast('Food item deleted!', 'success');
+}
+
+function editFood(id) {
+    const food = foods.find(f => f.id === id);
+    if (!food) return;
+    const newName = prompt('Food Name:', food.name);
+    if (newName === null) return;
+    const newNameSi = prompt('Sinhala Name:', food.nameSi || food.name);
+    if (newNameSi === null) return;
+    const newDesc = prompt('Description:', food.description);
+    if (newDesc === null) return;
+    const newImage = prompt('Image URL (leave empty to keep current):', food.image);
+    if (newImage === null) return;
+    const newFeatured = confirm('Mark as featured?');
+    const newAvailable = confirm('Is this item available?');
+    food.name = newName || food.name;
+    food.nameSi = newNameSi || food.nameSi;
+    food.description = newDesc || food.description;
+    if (newImage && newImage.trim()) food.image = newImage.trim();
+    food.featured = newFeatured;
+    food.available = newAvailable;
+    DB.save(foods); renderAll();
+    showToast('Food item updated!', 'success');
+}
+
+function toggleFoodAvailability(id) {
+    const food = foods.find(f => f.id === id);
+    if (!food) return;
+    food.available = !food.available;
+    DB.save(foods); renderAll();
+    showToast(food.name + ' is now ' + (food.available ? 'available' : 'out of stock'), 'info');
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  TOAST
+// ═══════════════════════════════════════════════════════════════
+function showToast(message, type) {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = 'toast ' + type;
+    const icons = { success: 'fa-check-circle', error: 'fa-exclamation-circle', info: 'fa-info-circle' };
+    const icon = icons[type] || icons.info;
+    toast.innerHTML = '<i class="fas ' + icon + '"></i><span>' + message + '</span>';
+    container.appendChild(toast);
+    setTimeout(() => { toast.classList.add('hiding'); setTimeout(() => toast.remove(), 300); }, 3500);
+}
+</script>
+</body>
+</html>
